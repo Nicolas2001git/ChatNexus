@@ -11,7 +11,6 @@ Developed as a **React JS Final Integrative Project**, ChatNexus demonstrates mo
 
 ![ChatNexus Screenshot](https://drive.google.com/thumbnail?id=1V4O8w5R8mUFZR64zVcpByQnWwowDqRBv&sz=w1600)
 
-[View Full Screenshot](https://drive.google.com/file/d/1V4O8w5R8mUFZR64zVcpByQnWwowDqRBv/view)
 
 ## Features
 
