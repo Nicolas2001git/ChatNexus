@@ -101,14 +101,3 @@ Users provide their own OpenAI API keys. AI conversations are saved in Firestore
 
 **Security:** The current webhook integration is intended for controlled educational use. Public deployment requires additional webhook authentication and protection of user-provided API keys.
 
-## Deployment
-
-ChatNexus can be deployed on [Render](https://render.com/) as a **Static Site**.
-
-| Setting | Value |
-|---|---|
-| Branch | `main` |
-| Build Command | `npm install && npm run build` |
-| Publish Directory | `dist` |
-
-Configure the environment variables in Render, authorize the deployed domain in Firebase Authentication, and update the n8n webhook's allowed origins.
