@@ -94,13 +94,22 @@ Build for production:
 npm run build
 ```
 
+
 ## AI Integration
 
-The `OPENAI` contact connects React to the OpenAI API through an n8n webhook.
+ChatNexus allows users to chat with an AI assistant powered by OpenAI through n8n.
+
+**How to chat with AI:**
+
+1. Click **New Chat** in the application.
+2. Enter **OPENAI** as the new contact's name.
+3. Open the conversation and enter your **own OpenAI API key**.
+4. Start chatting with the AI assistant!
 
 **Workflow:** User Message → React → n8n → OpenAI API → ChatNexus
 
-Users provide their own OpenAI API keys. AI conversations are saved in Firestore, and API usage is subject to OpenAI's applicable charges and limits.
+AI conversations are saved in Cloud Firestore. There is no application-imposed monthly question limit, although OpenAI API usage may incur charges.
 
-**Security:** The current webhook integration is intended for controlled educational use. Public deployment requires additional webhook authentication and protection of user-provided API keys.
+**Security:** The current webhook integration is intended for controlled educational use. Public deployment requires additional webhook authentication and secure handling of user-provided API keys.
+
 
