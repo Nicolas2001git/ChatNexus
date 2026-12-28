@@ -1,57 +1,115 @@
-# MiniChat — Trabajo Final Integrador React JS
 
-Clon de chat **simulado**, sin comunicación real entre usuarios, desarrollado con React, CSS nativo, Firebase Authentication, Firestore y react-hot-toast.
+# ChatNexus
 
-## Requisitos
-Node.js moderno y un proyecto Firebase propio.
+### The Future of Messaging Starts Here.
 
-## Instalación
+**ChatNexus** is a responsive messaging application built with React, Firebase, and n8n. It features Google Authentication, persistent conversations, customizable wallpapers, and an AI assistant powered by OpenAI.
+
+Developed as a **React JS Final Integrative Project**, ChatNexus demonstrates modern frontend development, cloud integration, and workflow automation.
+
+## Application Preview
+
+![ChatNexus Screenshot](https://drive.google.com/thumbnail?id=1V4O8w5R8mUFZR64zVcpByQnWwowDqRBv&sz=w1600)
+
+[View Full Screenshot](https://drive.google.com/file/d/1V4O8w5R8mUFZR64zVcpByQnWwowDqRBv/view)
+
+## Features
+
+- **Google Authentication:** Secure sign-in and sign-out with Firebase.
+- **Persistent Chats:** Conversations stored in Cloud Firestore.
+- **Contact Management:** Create, search, and select conversations.
+- **Simulated Messaging:** Exchange messages with automated contacts.
+- **OpenAI Assistant:** Ask questions and receive AI-generated responses through n8n.
+- **Custom Wallpapers:** Upload and save personalized chat backgrounds locally.
+- **Responsive Design:** Modern interface with native CSS and artistic typography.
+- **Notifications:** Interactive feedback using react-hot-toast.
+
+> ChatNexus is an educational messaging simulation. Regular contacts do not support real-time communication between different users.
+
+## Tech Stack
+
+| Frontend | Backend & Services | Tools |
+|---|---|---|
+| React | Firebase Authentication | Vite |
+| JavaScript | Cloud Firestore | Git & GitHub |
+| CSS3 | n8n + OpenAI API | Render |
+| react-hot-toast | Browser Local Storage | npm |
+
+## Project Structure
+
+```text
+ChatNexus/
+├── public/
+│   └── chat-wallpaper.png
+├── src/
+│   ├── components/
+│   │   ├── ChatHarbor.jsx
+│   │   ├── TalkSpace.jsx
+│   │   └── EchoBubble.jsx
+│   ├── firebase/
+│   │   └── config.js
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+├── .gitignore
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Installation
+
+Clone the repository and install dependencies:
+
 ```bash
+git clone https://github.com/Nicolas2001git/ChatNexus.git
+cd ChatNexus
 npm install
-cp .env.example .env
+```
+
+Create a `.env` file in the project root:
+
+```dotenv
+VITE_FIREBASE_API_KEY=your_firebase_web_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your-project-id
+VITE_FIREBASE_APP_ID=your-firebase-app-id
+VITE_N8N_WEBHOOK_URL=your-n8n-webhook-url
+```
+
+Enable Google Authentication and create a Cloud Firestore database in the [Firebase Console](https://console.firebase.google.com/). Configure Firestore rules so authenticated users can access only their own conversations.
+
+Start the application:
+
+```bash
 npm run dev
 ```
-En Windows, también podés copiar `.env.example` y renombrarlo `.env` manualmente.
 
-## Configuración Firebase
-1. Creá un proyecto en https://console.firebase.google.com/.
-2. En **Configuración del proyecto > Tus apps**, registrá una app web y copiá `apiKey`, `authDomain`, `projectId` y `appId` al archivo `.env`.
-3. En **Authentication > Sign-in method**, habilitá **Google** y seleccioná un correo de soporte.
-4. En **Authentication > Settings > Authorized domains**, verificá `localhost` para pruebas y agregá el dominio de tu despliegue (por ejemplo Vercel). Si `localhost` no figura, agregalo.
-5. En **Firestore Database**, creá la base de datos y elegí una región.
-6. En **Firestore Database > Rules**, reemplazá las reglas por el contenido de `firestore.rules` y publicalas.
-7. Detené y reiniciá `npm run dev` si modificaste `.env`.
+Build for production:
 
-**Seguridad:** el archivo `.env` sirve para configurar la app, no protege secretos de servidor. Las claves web de Firebase son identificadores públicos: la protección real está en Authentication y en las reglas de Firestore. No uses reglas abiertas de prueba en producción.
+```bash
+npm run build
+```
 
-## Funciones
-- Login con cuenta Google y cierre de sesión.
-- Crear chats con nombre, avatar con inicial y estado.
-- Seleccionar chats; cada uno tiene su propio historial persistente.
-- Enviar mensajes y recibir respuestas simuladas (1,2 s).
-- Buscar chats y animación de mensajes.
-- Notificaciones con react-hot-toast.
-- Interfaz de dos paneles, adaptable a pantallas pequeñas.
+## AI Integration
 
-## Estructura
-- `src/firebase/config.js`: conexión a Authentication y Firestore (como el Módulo 3).
-- `src/App.jsx`: hooks, estado principal y funciones para Firestore.
-- `src/components/ChatHarbor.jsx`: lista y búsqueda de chats.
-- `src/components/TalkSpace.jsx`: conversación y formulario.
-- `src/components/EchoBubble.jsx`: burbuja reutilizable mediante props.
-- `src/App.css`: estilos CSS nativo.
+The `OPENAI` contact connects React to the OpenAI API through an n8n webhook.
 
-## Publicación
-Subí el repositorio a GitHub, preferentemente con commits por etapas: estructura, componentes, estados, Firebase, autenticación, estilos y README. Desplegá en Vercel o Netlify. Configurá allí las mismas variables `VITE_FIREBASE_*` de `.env` y autorizá el dominio final en Firebase Authentication.
+**Workflow:** User Message → React → n8n → OpenAI API → ChatNexus
 
-## Observación
-Los mensajes se almacenan en un array por chat para mantener la consigna sencilla. Es adecuado para una demostración pequeña; no se recomienda para conversaciones extensas por los límites de tamaño de los documentos Firestore. Las respuestas automáticas son locales y no representan mensajes de otros usuarios.
+Users provide their own OpenAI API keys. AI conversations are saved in Firestore, and API usage is subject to OpenAI's applicable charges and limits.
 
-## Diseño estilo WhatsApp y fondo de pantalla
-- El diseño utiliza CSS nativo y colores inspirados en WhatsApp.
-- **La elección de imagen se hace exclusivamente desde la aplicación**: iniciá sesión, abrí un chat y hacé clic en **Cambiar fondo** para elegir una foto de tu dispositivo.
-- Se muestra el botón **Restablecer** cuando hay un fondo personalizado.
-- El fondo seleccionado se aplica a todas las conversaciones del usuario y se conserva después de cerrar sesión o recargar **en ese mismo navegador**.
-- Cada cuenta Google tiene su propia preferencia gracias al UID de Firebase Authentication.
-- Las imágenes se reducen y guardan localmente en el navegador (`localStorage`), no se suben a Firestore ni a Firebase Storage. Por eso **no se sincronizan entre celulares o computadoras**, y se pueden perder si se borran los datos del navegador.
-- El fondo ilustrado incluido en el proyecto funciona como apariencia original antes de que el usuario elija uno.
+**Security:** The current webhook integration is intended for controlled educational use. Public deployment requires additional webhook authentication and protection of user-provided API keys.
+
+## Deployment
+
+ChatNexus can be deployed on [Render](https://render.com/) as a **Static Site**.
+
+| Setting | Value |
+|---|---|
+| Branch | `main` |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `dist` |
+
+Configure the environment variables in Render, authorize the deployed domain in Firebase Authentication, and update the n8n webhook's allowed origins.
