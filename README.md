@@ -7,6 +7,9 @@
 
 Developed as a **React JS Final Integrative Project**, ChatNexus demonstrates modern frontend development, cloud integration, and workflow automation.
 
+🌐 **Live Demo:** [Try ChatNexus](https://chatnexus-kerv.onrender.com/)
+
+
 ## Application Preview
 
 ![ChatNexus Screenshot](https://drive.google.com/thumbnail?id=1V4O8w5R8mUFZR64zVcpByQnWwowDqRBv&sz=w1600)
